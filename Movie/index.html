@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Movie App</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background-color: #0f172a;
+      color: white;
+      padding: 20px;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .header h1 {
+      font-size: 36px;
+      color: #38bdf8;
+    }
+
+    .search-bar {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 30px;
+    }
+
+    .search-bar input {
+      width: 300px;
+      padding: 10px;
+      border-radius: 5px 0 0 5px;
+      border: none;
+      outline: none;
+    }
+
+    .search-bar button {
+      padding: 10px;
+      border: none;
+      background-color: #38bdf8;
+      color: #0f172a;
+      border-radius: 0 5px 5px 0;
+      cursor: pointer;
+    }
+
+    .movie-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .movie-card {
+      background-color: #1e293b;
+      border-radius: 10px;
+      overflow: hidden;
+      transition: transform 0.3s;
+    }
+
+    .movie-card:hover {
+      transform: scale(1.05);
+    }
+
+    .movie-card img {
+      width: 100%;
+      height: 300px;
+      object-fit: cover;
+    }
+
+    .movie-info {
+      padding: 15px;
+    }
+
+    .movie-title {
+      font-size: 18px;
+      margin-bottom: 5px;
+    }
+
+    .movie-rating {
+      font-size: 14px;
+      color: #facc15;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>Movie App</h1>
+  </div>
+
+  <div class="search-bar">
+    <input type="text" placeholder="Search movies..." />
+    <button>Search</button>
+  </div>
+
+  <div class="movie-grid">
+    <!-- Row 1 -->
+    <div class="movie-card">
+      <img src="https://rukminim2.flixcart.com/image/850/1000/jt8yxe80/poster/e/w/k/medium-wonder-wom11-woman-movie-poster-original-imafem3hvgkhfvuj.jpeg?q=90&crop=false" alt="Movie 1" />
+      <div class="movie-info">
+        <div class="movie-title">Wonder Women</div>
+        <div class="movie-rating">⭐ 7.0</div>
+      </div>
+    </div>
+    <div class="movie-card">
+      <img src="https://www.postergully.com/cdn/shop/products/SR480.jpg?v=1578633708" alt="Movie 2" />
+      <div class="movie-info">
+        <div class="movie-title">Talaash</div>
+        <div class="movie-rating">⭐ 7.2</div>
+      </div>
+    </div>
+    <div class="movie-card">
+      <img src="https://cdn.prod.website-files.com/6009ec8cda7f305645c9d91b/66a4263d01a185d5ea22eeec_6408f6e7b5811271dc883aa8_batman-min.png" alt="Movie 3" />
+      <div class="movie-info">
+        <div class="movie-title">Batman</div>
+        <div class="movie-rating">⭐ 7.5</div>
+      </div>
+    </div>
+    <div class="movie-card">
+      <img src="https://m.media-amazon.com/images/I/81vRg6RVaFL.jpg" alt="Movie 4" />
+      <div class="movie-info">
+        <div class="movie-title">Joker</div>
+        <div class="movie-rating">⭐ 6.8</div>
+      </div>
+    </div>
+
+    <!-- Row 2 -->
+    <div class="movie-card">
+      <img src="https://www.tallengestore.com/cdn/shop/products/Art_Poster_-_Sicario_-_Tallenge_Hollywood_Collection_large.jpg?v=1505077648" alt="Movie 5" />
+      <div class="movie-info">
+        <div class="movie-title">Sacario</div>
+        <div class="movie-rating">⭐ 8.0</div>
+      </div>
+    </div>
+    <div class="movie-card">
+      <img src="https://cdn11.bigcommerce.com/s-ydriczk/images/stencil/1500x1500/products/90301/98769/the-creator-original-movie-poster-one-sheet-final-style-buy-now-at-starstills__81077.1697644483.jpg?c=2" alt="Movie 6" />
+      <div class="movie-info">
+        <div class="movie-title">The Creator</div>
+        <div class="movie-rating">⭐ 7.1</div>
+      </div>
+    </div>
+    <div class="movie-card">
+      <img src="https://images-cdn.ubuy.co.in/634fe2a9ef935657d23a9c53-black-panther-movie-poster-limited-print.jpg" alt="Movie 7" />
+      <div class="movie-info">
+        <div class="movie-title">Black Panther</div>
+        <div class="movie-rating">⭐ 7.9</div>
+      </div>
+    </div>
+    <div class="movie-card">
+      <img src="https://i.pinimg.com/736x/6e/d8/86/6ed8865d6712fb9f41c14f11e553bdf3.jpg" alt="Movie 8" />
+      <div class="movie-info">
+        <div class="movie-title">Diesel</div>
+        <div class="movie-rating">⭐ 6.7</div>
+      </div>
+    </div>
+
+    <!-- Row 3 -->
+    <div class="movie-card">
+      <img src="https://rukminim2.flixcart.com/image/850/1000/jt8yxe80/poster/e/w/k/medium-wonder-wom11-woman-movie-poster-original-imafem3hvgkhfvuj.jpeg?q=90&crop=false" alt="Movie 1" />
+      <div class="movie-info">
+        <div class="movie-title">Wonder Women</div>
+        <div class="movie-rating">⭐ 7.0</div>
+      </div>
+    </div>
+    <div class="movie-card">
+      <img src="https://www.postergully.com/cdn/shop/products/SR480.jpg?v=1578633708" alt="Movie 2" />
+      <div class="movie-info">
+        <div class="movie-title">Talaash</div>
+        <div class="movie-rating">⭐ 7.2</div>
+      </div>
+    </div>
+    <div class="movie-card">
+      <img src="https://cdn.prod.website-files.com/6009ec8cda7f305645c9d91b/66a4263d01a185d5ea22eeec_6408f6e7b5811271dc883aa8_batman-min.png" alt="Movie 3" />
+      <div class="movie-info">
+        <div class="movie-title">Batman</div>
+        <div class="movie-rating">⭐ 7.5</div>
+      </div>
+    </div>
+    <div class="movie-card">
+      <img src="https://m.media-amazon.com/images/I/81vRg6RVaFL.jpg" alt="Movie 4" />
+      <div class="movie-info">
+        <div class="movie-title">Joker</div>
+        <div class="movie-rating">⭐ 6.8</div>
+      </div>
+    </div>
+
+    <!-- Row 4 -->
+    <div class="movie-card">
+      <img src="https://www.tallengestore.com/cdn/shop/products/Art_Poster_-_Sicario_-_Tallenge_Hollywood_Collection_large.jpg?v=1505077648" alt="Movie 5" />
+      <div class="movie-info">
+        <div class="movie-title">Sacario</div>
+        <div class="movie-rating">⭐ 8.0</div>
+      </div>
+    </div>
+    <div class="movie-card">
+      <img src="https://cdn11.bigcommerce.com/s-ydriczk/images/stencil/1500x1500/products/90301/98769/the-creator-original-movie-poster-one-sheet-final-style-buy-now-at-starstills__81077.1697644483.jpg?c=2" alt="Movie 6" />
+      <div class="movie-info">
+        <div class="movie-title">The Creator</div>
+        <div class="movie-rating">⭐ 7.1</div>
+      </div>
+    </div>
+    <div class="movie-card">
+      <img src="https://images-cdn.ubuy.co.in/634fe2a9ef935657d23a9c53-black-panther-movie-poster-limited-print.jpg" alt="Movie 7" />
+      <div class="movie-info">
+        <div class="movie-title">Black Panther</div>
+        <div class="movie-rating">⭐ 7.9</div>
+      </div>
+    </div>
+    <div class="movie-card">
+      <img src="https://i.pinimg.com/736x/6e/d8/86/6ed8865d6712fb9f41c14f11e553bdf3.jpg" alt="Movie 8" />
+      <div class="movie-info"> 
+        <div class="movie-title">Diesel</div>
+        <div class="movie-rating">⭐ 6.7</div>
+      </div>
+    </div>
+  </div>
+</body>
+<script>
+  let movieMainDivElement=document.querySelector(".movie-grid")
+
+  let getMovieList=async (title='')=>{
+
+    console.log(title)
+
+    try {
+      let apiUrl
+
+      if(title==''){
+        apiUrl=`https://api.themoviedb.org/3/discover/movie?sort_by=popularity.desc&api_key=04c35731a5ee918f014970082a0088b1&page=1`
+      }
+      else{
+        apiUrl=`https://api.themoviedb.org/3/search/movie?&api_key=04c35731a5ee918f014970082a0088b1&query=${title}`
+      }
+
+    let apiData=await fetch(apiUrl) //fetch-Raw Data -> isme se API ka main data nikalna hai
+    let finalData= await apiData.json() //Object
+    let {results}=finalData //Array
+    
+    let movieItems=''
+    results.forEach((items)=>{
+      let {original_title,release_date,poster_path}=items
+      movieItems+=`<div class="movie-card">
+      <img src="https://image.tmdb.org/t/p/w1280${poster_path}" alt="Movie 1" />
+      <div class="movie-info">
+        <div class="movie-title">${original_title}</div>
+        
+        <div class="movie-rating">${release_date}</div>
+      </div>
+    </div>`
+      
+    })
+      movieMainDivElement.innerHTML=movieItems
+  }
+    catch(error){
+      movieMainDivElement.innerHTML="Invalid"
+  }
+
+    // console.log(finalData.results) //Object
+  }
+
+  getMovieList()
+
+  let txtInput=document.querySelector(".search-bar input")
+  txtInput.addEventListener("keyup",()=>{
+    getMovieList(txtInput.value)
+  })
+
+  // let getProduct=async ()=>{
+  //   let apiUrl='https://dummyjson.com/products'
+  //   let rawData=await fetch(apiUrl)
+  //   let data=await rawData.json()
+  //   let {products}=data
+  //   console.log(products)
+  //   // console.log(data.products)
+
+  // }
+
+  // getProduct()
+</script>
+</html>

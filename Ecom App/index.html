@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ecom App</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css"/>
+    <style>
+        *{
+    margin: 0;
+    padding: 0;
+    font-family: 'Poppins', sans-serif;
+    box-sizing: border-box;
+}
+
+body {
+    background: linear-gradient(135deg, #89f7fe, #66a6ff);
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+.main-heading {
+    text-align: center;
+    font-size: 40px;
+    color: #1e3a8a;
+    margin: 30px 0;
+}
+
+.container {
+    max-width: 1170px;
+    margin: auto;
+    display: flex;
+    margin: 50px auto;
+    justify-content: space-between;
+}
+
+aside {
+    flex-basis: 23%;
+    background-color: #fff;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+}
+
+aside h3 {
+    margin-bottom: 20px;
+    font-size: 22px;
+    color: #333;
+    border-bottom: 2px solid #66a6ff;
+    padding-bottom: 8px;
+}
+
+aside ul li {
+    list-style: none;
+    padding: 12px 10px;
+    margin-bottom: 8px;
+    background: #f5f5f5;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+aside ul li:hover,
+aside ul li.active-cat {
+    font-weight: 600;
+    color: black;
+    background: #66a6ff;
+    transform: translateX(5px);
+}
+
+.product {
+    flex-basis: 72%;
+}
+
+.productOuter {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.productItems {
+    flex-basis: 28%;
+    background-color: white;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+    transition: transform 0.3s;
+}
+
+.productItems:hover {
+    transform: scale(1.05);
+}
+
+.productItems img {
+    width: 100%;
+    height: 240px;
+    object-fit: cover;
+}
+
+.product-body {
+    padding: 15px;
+    font-size: 18px;
+    text-align: center;
+}
+
+.product-body h4 {
+    margin-bottom: 8px;
+    color: #333;
+}
+
+.product-body h5 {
+    color: #777;
+    font-weight: 500;
+    font-size: 16px;
+}
+    </style>
+    
+
+</head>
+<body>
+
+    <h1 class="main-heading"><u><i>Welcome To My Store:)</i></u></h1>
+    <div class="container">
+        <aside>
+            <h3>Category</h3>
+            <ul>
+                
+            </ul>
+        </aside>
+        <div class="product">
+            <h2>Products</h2>
+            <div class="productOuter" id="productOuter">
+                
+                
+
+            </div>
+
+        </div>
+
+    </div>
+    
+</body>
+<script>
+    let catListItems = document.querySelector(".container aside ul");
+    let productOuter = document.querySelector("#productOuter");
+
+    let getCategory = async () => {
+        catListItems.innerHTML = '';
+        let catData = await fetch(`https://dummyjson.com/products/categories`);
+        let finalRes = await catData.json();
+
+        let liRow = '';
+        finalRes.forEach((catItem) => {
+            liRow += `<li data-cat="${catItem.slug}">${catItem.name}</li>`;
+        });
+        catListItems.innerHTML = liRow
+
+        let allLis = catListItems.querySelectorAll('li')
+        allLis.forEach((li) => {
+        li.addEventListener('click', function() {
+            allLis.forEach(item => item.classList.remove('active-cat'))
+            li.classList.add('active-cat')
+            let catName = li.getAttribute('data-cat')
+            getProduct(catName)
+        })
+    })
+    }
+
+    let getProduct = async (catname = '') => {
+        productOuter.innerHTML = '';
+        let apiUrl;
+        if (catname === '') {
+            apiUrl = `https://dummyjson.com/products`;
+        } else {
+            apiUrl = `https://dummyjson.com/products/category/${catname}`;
+        }
+
+        let fetchData = await fetch(apiUrl);
+        let finalRes = await fetchData.json();
+        let products = finalRes.products || finalRes; // Handles full list and category-based results
+
+        let pItems = '';
+        products.forEach((item) => {
+            pItems += `
+                <div class="productItems">
+                    <img src="${item.thumbnail}" style="width:100%;height:240px" alt="">
+                    <div class="product-body">
+                        <h4>${item.title} | Rs ${item.price} </h4>
+                        <h5>Brand -- ${item.brand}</h5>
+                    </div>
+                </div>`;
+        });
+
+        productOuter.innerHTML = pItems;
+    }
+
+    getProduct();
+    getCategory();
+
+    
+</script>
+</html>
